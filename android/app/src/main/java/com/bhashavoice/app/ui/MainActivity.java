@@ -259,6 +259,7 @@ public class MainActivity extends AppCompatActivity {
     private void showSettings() {
         DialogSettingsBinding d = DialogSettingsBinding.inflate(LayoutInflater.from(this));
         d.urlInput.setText(vm.prefs().backendUrl());
+        d.chipCloud.setOnClickListener(v -> d.urlInput.setText("https://bhashavoice-api.vercel.app/"));
         d.chipUsb.setOnClickListener(v -> d.urlInput.setText("http://127.0.0.1:8080/"));
         d.chipEmulator.setOnClickListener(v -> d.urlInput.setText("http://10.0.2.2:8080/"));
         androidx.appcompat.app.AlertDialog dialog = new MaterialAlertDialogBuilder(this)

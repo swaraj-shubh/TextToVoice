@@ -1,10 +1,12 @@
 package com.bhashavoice.app.data;
 
+import com.bhashavoice.app.BuildConfig;
 import com.google.gson.Gson;
 
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 
+import okhttp3.HttpUrl;
 import okhttp3.OkHttpClient;
 import okhttp3.ResponseBody;
 import retrofit2.Call;
@@ -19,7 +21,17 @@ public final class ApiClient {
     private final BhashaApi api;
 
     public ApiClient(String baseUrl) {
+        HttpUrl base = HttpUrl.parse(baseUrl);
         OkHttpClient http = new OkHttpClient.Builder()
+                // The hosted backend wants a shared secret; send it only to the configured server, never elsewhere
+                // (the audio file is fetched from a different host).
+                .addInterceptor(chain -> {
+                    okhttp3.Request req = chain.request();
+                    if (!BuildConfig.APP_KEY.isEmpty() && base != null && req.url().host().equals(base.host())) {
+                        req = req.newBuilder().header("X-App-Key", BuildConfig.APP_KEY).build();
+                    }
+                    return chain.proceed(req);
+                })
                 .connectTimeout(10, TimeUnit.SECONDS)
                 .readTimeout(90, TimeUnit.SECONDS) // translation + speech can take a while
                 .build();

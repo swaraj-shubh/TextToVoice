@@ -61,11 +61,25 @@
         android:layout_marginTop="8dp">
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/chipCloud"
+            style="@style/Widget.BhashaVoice.ClayButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:paddingStart="14dp"
+            android:paddingEnd="20dp"
+            android:textSize="14sp"
+            android:layout_height="wrap_content"
+            android:text="@string/preset_cloud" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/chipUsb"
             style="@style/Widget.BhashaVoice.ClayButton"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:maxLines="1"
+            android:paddingStart="14dp"
+            android:paddingEnd="20dp"
             android:textSize="14sp"
             android:layout_height="wrap_content"
             android:text="@string/preset_usb" />
@@ -76,6 +90,8 @@
             android:layout_width="0dp"
             android:layout_weight="1"
             android:maxLines="1"
+            android:paddingStart="14dp"
+            android:paddingEnd="20dp"
             android:textSize="14sp"
             android:layout_height="wrap_content"
             android:text="@string/preset_emulator" />

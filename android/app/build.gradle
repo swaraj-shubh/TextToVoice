@@ -12,6 +12,10 @@ android {
         targetSdk 36
         versionCode 1
         versionName '1.0'
+        // Shared secret for the hosted backend (X-App-Key). Lives in local.properties, which is gitignored.
+        def localProps = new Properties()
+        rootProject.file('local.properties').withInputStream { localProps.load(it) }
+        buildConfigField 'String', 'APP_KEY', "\"${localProps.getProperty('bhashavoice.appKey', '')}\""
         buildConfigField 'String', 'DEFAULT_BACKEND_URL',
                 "\"${project.findProperty('bhashavoice.backendUrl') ?: 'http://10.0.2.2:8080/'}\""
     }

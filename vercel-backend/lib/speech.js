@@ -3,7 +3,6 @@ import { limits } from './config.js';
 import { ApiError } from './http.js';
 import { findLanguage } from './languages.js';
 import * as sarvam from './sarvam.js';
-import * as usage from './usage.js';
 
 const bad = (message, code = 'VALIDATION_ERROR') => new ApiError(400, code, message);
 const count = (s) => [...s].length; // code points, like the Java backend
@@ -26,30 +25,17 @@ function language(code, label) {
   return l;
 }
 
-/** Cheap checks that make no paid call: key present, budget left, rate limit. */
-async function guard() {
+const requireKey = () => {
   if (!sarvam.isConfigured()) throw new ApiError(503, 'API_KEY_MISSING', 'The server has no Sarvam API key configured.');
-  await usage.ensureNotExhausted();
-  await usage.rateLimit();
-}
-
-async function translateTracked(t, chars, src, tgt) {
-  const r = await usage.reserve('T', chars);
-  try {
-    return await sarvam.translate(t, src.code, tgt.code);
-  } catch (e) {
-    if (e.notBilled) await usage.release(r);
-    throw e;
-  }
-}
+};
 
 export async function translate(body) {
   const src = language(body.sourceLanguage, 'Source');
   const tgt = language(body.targetLanguage, 'Target');
   if (src === tgt) throw bad('Source and target languages must be different.');
-  const { t, chars } = text(body);
-  await guard();
-  return { translatedText: await translateTracked(t, chars, src, tgt), sourceLanguage: src.code, targetLanguage: tgt.code };
+  const { t } = text(body);
+  requireKey();
+  return { translatedText: await sarvam.translate(t, src.code, tgt.code), sourceLanguage: src.code, targetLanguage: tgt.code };
 }
 
 export async function generate(body) {
@@ -67,39 +53,15 @@ export async function generate(body) {
     if (body.speed > 2.0) throw bad('Speed must be at most 2.0.');
     pace = body.speed;
   }
-  const { t, chars } = text(body);
-  await guard();
+  const { t } = text(body);
+  requireKey();
 
-  // Reserve speech first (at the input length), so we never translate and then find no budget for speech.
-  const hold = await usage.reserve('S', chars);
-  let spoken;
-  try {
-    spoken = src !== tgt ? await translateTracked(t, chars, src, tgt) : t;
-  } catch (e) {
-    await usage.release(hold);
-    throw e;
-  }
-
+  const spoken = src !== tgt ? await sarvam.translate(t, src.code, tgt.code) : t;
   const spokenChars = count(spoken);
   if (spokenChars > limits().maxTtsCharsPerRequest) {
-    await usage.release(hold);
     throw new ApiError(422, 'TEXT_TOO_LONG', `The translation is ${spokenChars} characters, but speech supports at most ${limits().maxTtsCharsPerRequest}. Please use shorter text.`);
   }
-  let actual;
-  try {
-    actual = await usage.resize(hold, spokenChars);
-  } catch (e) {
-    await usage.release(hold);
-    throw e;
-  }
-
-  let wav;
-  try {
-    wav = await sarvam.textToSpeech(spoken, tgt.code, voice, pace);
-  } catch (e) {
-    if (e.notBilled) await usage.release(actual);
-    throw e;
-  }
+  const wav = await sarvam.textToSpeech(spoken, tgt.code, voice, pace);
   const audioUrl = await saveAudio(wav);
   return {
     translatedText: spoken, sourceLanguage: src.code, targetLanguage: tgt.code, voice,

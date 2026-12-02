@@ -322,3 +322,18 @@ java -jar target/bhashavoice-backend-1.0.0.jar
 - **Live test (opt-in):** `mvn test -Dgroups=live -DexcludedGroups=none`
 - **Android:** `./gradlew testDebugUnitTest` (URL normalisation, formatting, file names)
 # TextToVoice
+
+
+## Hosted backend (Vercel, Node.js)
+
+`vercel-backend/` is a Node.js port of the same API (same endpoints and JSON), deployed on Vercel at
+**https://bhashavoice-api.vercel.app**, so the phone works anywhere without USB or Wi-Fi to the laptop.
+
+- Secrets live only in Vercel env vars (`SARVAM_API_KEY`, `APP_KEY`), never in the app or the repo.
+  The app sends `APP_KEY` as `X-App-Key`; requests without it get 401. The app's copy comes from
+  `bhashavoice.appKey` in `android/local.properties` (gitignored).
+- Generated audio is stored in Vercel Blob (public unguessable URL, deleted after ~30 minutes).
+- **No spend tracking or budget cap** on this backend (deliberate): the only guards are the app key and the
+  per-request length limits. The Java backend still has its strict ₹ budget.
+- Deploy: `cd vercel-backend && vercel deploy --prod`. Tests: `npm test`.
+- In the app: Settings → **Cloud** / **USB cable** / **Emulator** switches the server.
