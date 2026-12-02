@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: bhashavoice
+  # Loads backend/.env (KEY=value lines) if present. Real env vars take precedence.
+  config:
+    import: optional:file:.env[.properties]
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-stacktrace: never
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+sarvam:
+  api-key: ${SARVAM_API_KEY:}
+  base-url: ${SARVAM_BASE_URL:https://api.sarvam.ai}
+  translate-model: sarvam-translate:v1
+  tts-model: bulbul:v4-flash
+  connect-timeout: 10s
+  read-timeout: 60s
+
+usage:
+  budget-inr: ${APP_BUDGET_INR:80}
+  max-input-chars: ${APP_MAX_INPUT_CHARS:2000}
+  max-tts-chars-per-request: 2500   # hard API limit of bulbul:v4-flash
+  max-translation-chars: ${APP_MAX_TRANSLATION_CHARS:20000}
+  max-tts-chars: ${APP_MAX_TTS_CHARS:20000}
+  requests-per-minute: ${APP_REQUESTS_PER_MINUTE:10}
+  translate-price-per-1000: ${PRICE_TRANSLATE_PER_1000:2.0}
+  tts-price-per-1000: ${PRICE_TTS_PER_1000:2.0}
+  store-file: ${USAGE_STORE_FILE:data/usage.json}
+
+logging:
+  level:
+    org.springframework.web.client: WARN

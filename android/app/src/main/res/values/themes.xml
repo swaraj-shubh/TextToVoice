@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.BhashaVoice" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_600</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">@color/brand_100</item>
+        <item name="colorOnPrimaryContainer">@color/brand_900</item>
+        <item name="colorSecondary">@color/brand_700</item>
+        <item name="colorSecondaryContainer">@color/brand_50</item>
+        <item name="colorOnSecondaryContainer">@color/brand_900</item>
+        <item name="colorTertiary">@color/accent_saffron</item>
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorOutlineVariant">@color/outline</item>
+        <item name="colorError">@color/error</item>
+        <item name="colorErrorContainer">@color/error_container</item>
+        <item name="android:colorBackground">@color/surface</item>
+        <item name="android:statusBarColor">@color/surface</item>
+        <item name="android:windowLightStatusBar">@bool/light_bars</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:windowLightNavigationBar">@bool/light_bars</item>
+        <item name="materialCardViewStyle">@style/Widget.BhashaVoice.Card</item>
+        <item name="sliderStyle">@style/Widget.BhashaVoice.Slider</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.BhashaVoice.BottomSheet</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.BhashaVoice.Dialog</item>
+    </style>
+
+    <!-- Classic thin Material slider (not the thick 2024 M3 handle), tinted with the brand colour. -->
+    <style name="Widget.BhashaVoice.Slider" parent="Widget.MaterialComponents.Slider">
+        <item name="thumbColor">@color/brand_600</item>
+        <item name="trackColorActive">@color/brand_600</item>
+        <item name="trackColorInactive">@color/brand_100</item>
+        <item name="haloColor">#33A06C46</item>
+        <item name="trackHeight">4dp</item>
+        <!-- Override the M3 handle attributes the theme's default sliderStyle would otherwise supply -->
+        <item name="thumbWidth">18dp</item>
+        <item name="thumbHeight">18dp</item>
+        <item name="thumbTrackGapSize">0dp</item>
+        <item name="trackStopIndicatorSize">0dp</item>
+        <item name="trackInsideCornerSize">2dp</item>
+        <item name="thumbElevation">1dp</item>
+    </style>
+
+    <!-- Splash screen (Android 12+ API, backported by core-splashscreen) -->
+    <style name="Theme.BhashaVoice.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/surface</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/transparent</item>
+        
+        <item name="postSplashScreenTheme">@style/Theme.BhashaVoice</item>
+    </style>
+
+    <!-- Claymorphism buttons. Paddings = ClayDrawable shadow reserve + content padding
+         (explicit because MaterialButton styles would otherwise override the drawable's padding). -->
+    <style name="Widget.BhashaVoice.ClayButton" parent="Widget.Material3.Button.TextButton.Icon">
+        <item name="android:background">@drawable/clay_button</item>
+        <item name="backgroundTint">@null</item>
+        <item name="rippleColor">@android:color/transparent</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">25dp</item>
+        <item name="android:paddingEnd">32dp</item>
+        <item name="android:paddingTop">19dp</item>
+        <item name="android:paddingBottom">26dp</item>
+        <item name="android:textColor">@color/clay_on_surface</item>
+        <item name="iconTint">@color/clay_on_surface</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="Widget.BhashaVoice.ClayButton.Primary">
+        <item name="android:background">@drawable/clay_button_primary</item>
+        <item name="android:paddingStart">37dp</item>
+        <item name="android:paddingEnd">37dp</item>
+        <item name="android:paddingTop">29dp</item>
+        <item name="android:paddingBottom">29dp</item>
+        <item name="android:textColor">@color/clay_on_primary</item>
+        <item name="iconTint">@color/clay_on_primary</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Widget.BhashaVoice.ClayButton.Language">
+        <item name="android:paddingStart">19dp</item>
+        <item name="android:paddingEnd">22dp</item>
+        <item name="iconPadding">2dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="iconGravity">end</item>
+        <item name="icon">@drawable/ic_expand</item>
+        <item name="iconSize">16dp</item>
+    </style>
+
+    <style name="Widget.BhashaVoice.ClayIcon" parent="Widget.AppCompat.ImageButton">
+        <item name="android:background">@drawable/clay_circle</item>
+        <item name="android:scaleType">center</item>
+        <item name="tint">@color/brand_700</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <!-- Clay bottom sheets and dialogs -->
+    <style name="ThemeOverlay.BhashaVoice.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.BhashaVoice.BottomSheet</item>
+    </style>
+
+    <style name="Widget.BhashaVoice.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/clay_bg</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.BhashaVoice.Sheet</item>
+    </style>
+
+    <style name="ShapeAppearance.BhashaVoice.Sheet" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">36dp</item>
+        <item name="cornerSizeTopRight">36dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="ThemeOverlay.BhashaVoice.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.BhashaVoice.Dialog</item>
+        <item name="colorSurface">@color/clay_bg</item>
+        <item name="colorSurfaceContainerHigh">@color/clay_bg</item>
+    </style>
+
+    <style name="ShapeAppearance.BhashaVoice.Dialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">36dp</item>
+    </style>
+
+    <style name="Widget.BhashaVoice.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/surface_card</item>
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">2dp</item>
+        <item name="contentPadding">16dp</item>
+    </style>
+
+    <style name="Widget.BhashaVoice.LanguageButton" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Material3.Corner.Large</item>
+        <item name="iconGravity">end</item>
+        <item name="icon">@drawable/ic_expand</item>
+        <item name="iconSize">18dp</item>
+    </style>
+
+    <style name="TextAppearance.BhashaVoice.Label" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:letterSpacing">0.06</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+</resources>

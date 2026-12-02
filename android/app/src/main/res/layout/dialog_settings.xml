@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="8dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:text="@string/theme"
+        android:textAppearance="@style/TextAppearance.BhashaVoice.Label" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp">
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/themeSystem"
+            style="@style/Widget.BhashaVoice.ClayButton" android:layout_width="0dp" android:layout_height="wrap_content" android:paddingStart="14dp" android:paddingEnd="20dp"
+            android:layout_weight="1" android:maxLines="1" android:textSize="14sp" android:text="@string/theme_system" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/themeLight"
+            style="@style/Widget.BhashaVoice.ClayButton" android:layout_width="0dp" android:layout_height="wrap_content" android:paddingStart="14dp" android:paddingEnd="20dp"
+            android:layout_weight="1" android:maxLines="1" android:textSize="14sp" android:text="@string/theme_light" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/themeDark"
+            style="@style/Widget.BhashaVoice.ClayButton" android:layout_width="0dp" android:layout_height="wrap_content" android:paddingStart="14dp" android:paddingEnd="20dp"
+            android:layout_weight="1" android:maxLines="1" android:textSize="14sp" android:text="@string/theme_dark" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_marginBottom="4dp"
+        android:text="@string/server"
+        android:textAppearance="@style/TextAppearance.BhashaVoice.Label" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/urlLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:boxBackgroundMode="none"
+        app:hintEnabled="false">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/urlInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/clay_inset"
+            android:hint="@string/server_url"
+            android:inputType="textUri"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/chipUsb"
+            style="@style/Widget.BhashaVoice.ClayButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:textSize="14sp"
+            android:layout_height="wrap_content"
+            android:text="@string/preset_usb" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/chipEmulator"
+            style="@style/Widget.BhashaVoice.ClayButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:textSize="14sp"
+            android:layout_height="wrap_content"
+            android:text="@string/preset_emulator" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/server_help"
+        android:textAppearance="?attr/textAppearanceBodySmall"
+        android:textColor="@color/text_secondary" />
+</LinearLayout>

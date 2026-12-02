@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<drawable xmlns:app="http://schemas.android.com/apk/res-auto"
+    class="com.bhashavoice.app.ui.ClayDrawable"
+    app:clayColor="@color/clay_surface"
+    app:clayRadius="24dp"
+    app:clayDepth="7dp"
+    app:clayPaddingHorizontal="18dp"
+    app:clayPaddingVertical="16dp"
+    app:clayInset="true" />

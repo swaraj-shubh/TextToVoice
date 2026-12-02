@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Warm beige / coffee-brown palette -->
+    <color name="brand_900">#3B2618</color>
+    <color name="brand_700">#5E3F2A</color>
+    <color name="brand_600">#7B5134</color>
+    <color name="brand_100">#EBDCC6</color>
+    <color name="brand_50">#F4EADC</color>
+    <color name="surface">#F1E6D8</color>
+    <color name="surface_card">#FFFCF7</color>
+    <color name="outline">#E0D2BF</color>
+    <color name="text_primary">#2A1F17</color>
+    <color name="text_secondary">#6F6052</color>
+    <color name="error">#A8321E</color>
+    <color name="error_container">#F8E3DC</color>
+    <color name="success">#3F6B3A</color>
+    <color name="accent_saffron">#D98E3A</color>
+    <!-- Claymorphism surfaces -->
+    <color name="clay_bg">#F1E6D8</color>
+    <color name="clay_surface">#F8EFE4</color>
+    <color name="clay_tint">#EFDCC4</color>
+    <color name="clay_error">#F6D9CE</color>
+    <!-- Clay lighting: inner highlight and the base that shadows darken toward -->
+    <color name="clay_highlight">#FFFFFFFF</color>
+    <color name="clay_shadow">#3B2618</color>
+</resources>

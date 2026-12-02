@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark espresso palette (same names as values/colors.xml) -->
+    <color name="brand_900">#F3E3CF</color>
+    <color name="brand_700">#DDBB98</color>
+    <color name="brand_600">#A06C46</color>
+    <color name="brand_100">#4A3727</color>
+    <color name="brand_50">#2E2219</color>
+    <color name="surface">#1C1410</color>
+    <color name="surface_card">#2A1F18</color>
+    <color name="outline">#4A3B2F</color>
+    <color name="text_primary">#F3E7D8</color>
+    <color name="text_secondary">#BCA894</color>
+    <color name="error">#F2937C</color>
+    <color name="error_container">#4A2620</color>
+    <color name="accent_saffron">#E7A75A</color>
+    <color name="clay_bg">#1C1410</color>
+    <color name="clay_surface">#2B2019</color>
+    <color name="clay_tint">#3A2A1E</color>
+    <color name="clay_error">#4A2620</color>
+    <color name="clay_highlight">#40FFE9D0</color>
+    <color name="clay_shadow">#000000</color>
+</resources>

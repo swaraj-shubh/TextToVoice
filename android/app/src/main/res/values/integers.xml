@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mirrors the backend's APP_MAX_INPUT_CHARS default; the backend is the real enforcer. -->
+    <integer name="max_input_chars">2000</integer>
+</resources>

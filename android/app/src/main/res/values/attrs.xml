@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="ClayDrawable">
+        <attr name="clayColor" format="color" />
+        <attr name="clayRadius" format="dimension" />
+        <attr name="clayDepth" format="dimension" />
+        <attr name="clayPaddingHorizontal" format="dimension" />
+        <attr name="clayPaddingVertical" format="dimension" />
+        <attr name="clayInset" format="boolean" />
+        <!-- Dark shadow evenly on all four sides (outside and inner edges) instead of light-from-top-left. -->
+        <attr name="clayShadowAround" format="boolean" />
+    </declare-styleable>
+</resources>
