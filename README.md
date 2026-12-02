@@ -1,4 +1,4 @@
-# BhashaVoice
+# VocalVerse
 
 **Your words, in every voice.** BhashaVoice is an Android app. You type text in one Indian language (or English), it translates the text into another, and it reads the translation aloud in a natural voice. Translation uses **Sarvam Translate** and speech uses **Sarvam Bulbul v4 Flash**.
 

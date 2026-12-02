@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">BhashaVoice</string>
-    <string name="tagline">Your words, in every voice</string>
+    <string name="app_name">VocalVerse</string>
+    <string name="tagline">Multilingual voice generator</string>
     <string name="usage">Usage</string>
     <string name="settings">Settings</string>
     <string name="theme">Theme</string>
